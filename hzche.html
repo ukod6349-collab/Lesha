@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Волшебная кнопка</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .magic-button {
+            background: linear-gradient(45deg, #FF416C, #FF4B2B);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: all 0.3s;
+            font-weight: bold;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 20px rgba(255, 65, 108, 0.3);
+        }
+        .magic-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(255, 65, 108, 0.5);
+        }
+        .magic-button:active {
+            transform: translateY(2px);
+        }
+        .magic-button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        #codeDisplay {
+            font-family: 'Courier New', monospace;
+            font-size: 36px;
+            margin: 30px 0;
+            min-height: 60px;
+            color: #FFD700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            opacity: 0;
+            transition: opacity 1s;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px dashed gold;
+        }
+        #codeDisplay.visible {
+            opacity: 1;
+            animation: glow 1s infinite alternate;
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 10px gold; }
+            to { box-shadow: 0 0 30px gold, 0 0 40px gold; }
+        }
+        .instructions {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: left;
+        }
+        .hint {
+            color: #FFD700;
+            cursor: pointer;
+            margin-top: 15px;
+            display: inline-block;
+        }
+        .error-message {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+        .counter {
+            font-size: 18px;
+            margin-top: 20px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Почини волшебную кнопку!</h1>
+        <p>Кнопка должна показывать секретный код, но она сломана.</p>
+        <p>Найди и исправь ошибки в JavaScript-коде.</p>
+        
+        <button id="magicButton" class="magic-button">Показать секретный код</button>
+        
+        <div id="codeDisplay">Здесь появится код...</div>
+        
+        <div class="counter">
+            Попыток нажатия: <span id="attemptCount">0</span>
+        </div>
+        
+        <div id="errorMessage" class="error-message"></div>
+        
+        <div class="instructions">
+            <p><strong>Что проверить:</strong></p>
+            <ol>
+                <li>Правильно ли объявлены переменные?</li>
+                <li>Все ли функции определены?</li>
+                <li>Правильно ли вызываются методы?</li>
+                <li>Есть ли синтаксические ошибки?</li>
+                <li>Открывай консоль браузера (F12) для подсказок!</li>
+            </ol>
+            <p class="hint" onclick="showHint()">💡 Нажми для подсказки</p>
+        </div>
+    </div>
+
+    <script>
+        // ========== КОД С ОШИБКАМИ! Исправь его ==========
+        
+        // Секретное слово
+        const secretCode = "HTML5";
+        
+        // Счетчик попыток
+        let attemptCount = 0;
+        
+        // Элементы страницы
+        const button = document.querySelector("#magicButton");
+        const codeDisplay = document.getElementById("codeDisplay");
+        const attemptDisplay = document.getElementById("attemptCount");
+        const errorDisplay = document.getElementById("errorMessage");
+        
+        // Обработчик нажатия на кнопку
+        function showCode() {
+            // Увеличиваем счетчик
+            attemptCount = attemptCount + 1;
+            attemptDisplay.textContent = attemptCount;
+            
+            // Проверяем, не слишком ли много попыток
+            if (attemptCount > 5) {
+                errorDisplay.textContent = "Слишком много попыток! Проверь код внимательнее.";
+                errorDisplay.style.display = "block";
+                button.classList.add("disabled");
+                return;
+            }
+            
+            try {
+                // Показываем код с анимацией
+                codeDisplay.textContent = secretCode;  // Ошибка: нет точки с запятой
+                codeDisplay.classList.add("visible");  // Ошибка: неправильное имя свойства
+                
+                // Меняем текст кнопки
+                button.textContent = "Код показан!";
+                
+                // Выводим сообщение в консоль
+                console.log("Секретный код:", secretCode);
+                console.log("Поздравляем! Код для подарка: HTML5");
+                
+                // Отключаем кнопку после успеха
+                button.disabled = true;
+                button.classList.add("disabled");
+                
+                // Скрываем сообщение об ошибке, если оно было
+                errorDisplay.style.display = "none";
+                
+            } catch (err) {
+                // Если произошла ошибка, показываем её
+                errorDisplay.textContent = "Ошибка: " + err.message;
+                errorDisplay.style.display = "block";
+                console.error("Найдена ошибка:", err);
+            }
+        }
+        
+        // Показываем подсказку
+        function showHint() {
+            alert("Подсказка:\n1. Проверь регистр в именах методов\n2. Проверь точки с запятой\n3. Проверь, все ли переменные определены");
+        }
+        
+        // Назначаем обработчик на кнопку
+        button.addEventListener("click", showCode);
+        
+        // Инициализация
+        console.log("Проверь код на ошибки! Вот подсказки:");
+        console.log("1. Ошибка в строке 127: queryselector вместо querySelector");
+        console.log("2. Ошибка в строке 143: classlist вместо classList");
+        console.log("3. Ошибка в строке 142: нет точки с запятой");
+    </script>
+</body>
+</html>
